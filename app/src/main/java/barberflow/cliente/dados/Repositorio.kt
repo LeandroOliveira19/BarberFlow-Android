@@ -25,20 +25,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 
-/**
- * Ponto único de acesso a dados: junta a API (Retrofit), o Room e as SharedPreferences.
- * Todas as funções devolvem Resultado, para os ecrãs só terem de mostrar dados ou a mensagem de erro.
- */
+/** Único sítio que fala com a API, o Room e as SharedPreferences. Devolve sempre um Resultado. */
 object Repositorio {
     private lateinit var app: Context
     private val api: ApiServico get() = ApiCliente.servico
     lateinit var prefs: Preferencias private set
     lateinit var dao: MarcacaoDao private set
 
-    /**
-     * Scope da app para pedidos que MUDAM dados no servidor (criar/verificar marcação, terminar sessão):
-     * rodar o ecrã ou mudar de tab não os cancela a meio, e o resultado é guardado antes de tocar na UI.
-     */
+    /** Para pedidos que mudam dados: rodar o ecrã ou mudar de tab não os interrompe. */
     val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     /** Pré-seleção para o tab Marcar quando se vem de Serviços ou do detalhe de um barbeiro. */
@@ -74,7 +68,7 @@ object Repositorio {
     suspend fun equipa(slug: String): Resultado<List<BarbeiroDto>> = pedido { api.equipa("barbearias/$slug/equipa") }
     suspend fun reviews(slug: String): Resultado<List<ReviewDto>> = pedido { api.reviews("barbearias/$slug/reviews") }
 
-    /** Ao remarcar, `remarcando` faz o servidor ignorar o horário atual dessa marcação (prova-se com o token dela). */
+    /** Ao remarcar, o horário atual dessa marcação conta como livre. */
     suspend fun disponibilidade(
         slug: String, servicoId: Int, barbeiroId: Int, data: String, remarcando: MarcacaoLocal? = null,
     ): Resultado<DisponibilidadeDto> =
@@ -93,10 +87,7 @@ object Repositorio {
 
     suspend fun marcacoesLocais(slug: String): List<MarcacaoLocal> = dao.listarPorSlug(slug)
 
-    /**
-     * Pergunta à API o estado atual de todas as marcações guardadas e atualiza o Room.
-     * Devolve as que MUDARAM de estado (ex.: cancelada pela barbearia).
-     */
+    /** Atualiza o estado das marcações guardadas e devolve as que mudaram. */
     suspend fun sincronizar(): Resultado<List<MarcacaoLocal>> {
         val locais = dao.todas()
         if (locais.isEmpty()) return Resultado.Ok(emptyList())
@@ -112,7 +103,7 @@ object Repositorio {
                     if (remoto.servicoId != null && (l.servicoId != remoto.servicoId || l.barbeiroId != remoto.barbeiroId)) {
                         dao.atualizarIds(l.id, remoto.servicoId, remoto.barbeiroId)
                     }
-                    // Revisão final #3: o horário mudou no servidor (ex.: a resposta do remarcar perdeu-se) → Room e lembrete
+                    // O horário mudou no servidor: atualiza a marcação e o lembrete
                     if (horarioMudou(l, remoto)) {
                         dao.atualizarHorario(l.id, remoto.inicio, remoto.fim, remoto.barbeiroId ?: l.barbeiroId, remoto.barbeiroNome)
                         Lembretes.cancelarLembrete(app, l.id)
@@ -122,7 +113,7 @@ object Repositorio {
                     }
                     if (remoto.estado != l.estado) {
                         dao.atualizarEstado(l.id, remoto.estado)
-                        // Revisão #5: quem atualiza o estado também cancela o lembrete (pull-to-refresh ou worker)
+                        // Quem atualiza o estado também cancela o lembrete
                         if (lembreteDeveSerCancelado(remoto.estado)) Lembretes.cancelarLembrete(app, l.id)
                         mudadas += l.copy(estado = remoto.estado)
                     }

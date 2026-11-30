@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tema da app: o mesmo visual do site (Clássico) e da gestão — preto, branco-pérola, dourado, Inter e Cinzel -->
+    <!-- Tema da app: o mesmo visual do site (preto e dourado) -->
     <style name="Theme.BarberFlow" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/bf_dourado</item>
         <item name="colorOnPrimary">@color/bf_preto</item>
@@ -27,8 +27,7 @@
         <item name="android:statusBarColor">@color/bf_fundo</item>
         <item name="android:navigationBarColor">@color/bf_superficie</item>
 
-        <!-- Letra: Inter em toda a app (Cinzel só na marca, em BarberFlow.Titulo).
-             Vai nas aparências de texto base (e não em android:fontFamily do tema, que passaria por cima dos pesos de cada estilo). -->
+        <!-- Letra Inter em toda a app (Cinzel só nos títulos da marca) -->
         <item name="android:textAppearance">@style/BarberFlow.Texto.Base</item>
         <item name="android:textAppearanceSmall">@style/BarberFlow.Texto.Base.Pequeno</item>
         <item name="android:textAppearanceMedium">@style/BarberFlow.Texto.Base.Medio</item>
@@ -60,7 +59,7 @@
         <item name="chipEspecialidadeStyle">@style/BarberFlow.Chip.Especialidade</item>
     </style>
 
-    <!-- Atividade de entrada: no Android 12+ junta o ecrã de abertura (values-v31); antes disso é só o fundo preto -->
+    <!-- Ecrã de entrada (no Android 12+ tem o ecrã de abertura) -->
     <style name="Theme.BarberFlow.Abertura" parent="Theme.BarberFlow" />
 
     <!-- Texto base (TextView sem aparência própria, listas, spinner) -->

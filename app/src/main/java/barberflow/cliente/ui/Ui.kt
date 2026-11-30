@@ -24,10 +24,7 @@ fun Context.abrir(intent: Intent) {
     }
 }
 
-/**
- * Snackbar de erro, com botão "Tentar de novo" opcional.
- * Revisão #3: o Snackbar desaparece com a view do Fragment e a ação nunca corre depois disso.
- */
+/** Mensagem de erro em baixo, com "Tentar de novo" opcional. */
 fun Fragment.mostrarErro(mensagem: String, tentar: (() -> Unit)? = null) {
     val v = view ?: return
     val s = Snackbar.make(v, mensagem, if (tentar != null) Snackbar.LENGTH_INDEFINITE else Snackbar.LENGTH_LONG)
@@ -38,11 +35,7 @@ fun Fragment.mostrarErro(mensagem: String, tentar: (() -> Unit)? = null) {
     s.show()
 }
 
-/**
- * Corre `bloco` (navegação, diálogos) só quando o Fragment está visível (STARTED).
- * Revisão (crítico): navegar depois de onStop lança IllegalStateException; aqui espera-se pelo regresso
- * e, se a view for destruída entretanto, não se faz nada.
- */
+/** Só corre o bloco quando o ecrã está visível (navegar com a app em fundo dá erro). */
 fun Fragment.quandoVisivel(bloco: () -> Unit) {
     if (view == null) return
     viewLifecycleOwner.lifecycleScope.launch { viewLifecycleOwner.withStarted { bloco() } }

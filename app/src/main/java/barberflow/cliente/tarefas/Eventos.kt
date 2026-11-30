@@ -6,10 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import androidx.core.content.ContextCompat
 
-/**
- * Broadcast local da app: quando algo muda (sessão, marcação nova, código expirado, sincronização)
- * emite-se um evento e os Fragments abertos atualizam-se sozinhos (BroadcastReceiver registado em runtime).
- */
+/** Avisa os ecrãs abertos quando algo muda (sessão, marcação, código expirado). */
 object Eventos {
     const val ACAO = "barberflow.cliente.EVENTO"
     const val EXTRA_TIPO = "tipo"

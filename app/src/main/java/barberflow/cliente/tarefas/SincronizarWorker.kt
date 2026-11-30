@@ -13,10 +13,7 @@ import barberflow.cliente.dados.Repositorio
 import barberflow.cliente.dados.Resultado
 import java.util.concurrent.TimeUnit
 
-/**
- * WorkManager: de 6 em 6 horas (com rede) pergunta à API o estado das marcações.
- * Se a barbearia cancelou uma marcação, avisa o cliente e cancela o lembrete.
- */
+/** De 6 em 6 horas confirma o estado das marcações e avisa se a barbearia cancelou alguma. */
 class SincronizarWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
 
     override suspend fun doWork(): Result {

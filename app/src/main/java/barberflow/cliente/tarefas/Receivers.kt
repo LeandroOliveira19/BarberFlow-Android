@@ -22,7 +22,7 @@ class LembreteReceiver : BroadcastReceiver() {
         val fim = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                // Revisão #5: se entretanto a marcação foi cancelada/concluída, não lembrar
+                // Se a marcação já foi cancelada ou concluída, não lembra
                 val estado = Repositorio.dao.obter(id)?.estado
                 if (estado != null && !lembreteDeveSerCancelado(estado)) {
                     Notificacoes.mostrar(

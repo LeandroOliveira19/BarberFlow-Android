@@ -71,7 +71,7 @@ class VerificarFragment : Fragment(R.layout.fragment_verificar) {
         }
     }
 
-    /** Já não há pendente: se a marcação deste ecrã ficou confirmada (ex.: rodou durante o ✓), vai para Marcações. */
+    /** Se a marcação já ficou confirmada, vai para as Marcações. */
     private fun semPendente(id: Int) {
         b.conteudo.isVisible = false
         viewLifecycleOwner.lifecycleScope.launch {
@@ -127,13 +127,13 @@ class VerificarFragment : Fragment(R.layout.fragment_verificar) {
         if (codigo.length != 6) { b.campoCodigo.error = getString(R.string.verificar_codigo_incompleto); return }
         b.campoCodigo.error = null
         val token = prefs.pendenteToken ?: return voltarAoMarcar()
-        // Revisão #2: o resumo é copiado ANTES do pedido (o alarme de expiração pode apagá-lo entretanto)
+        // Copia o resumo antes do pedido (o alarme de expiração pode apagá-lo)
         val resumoJson = prefs.pendenteResumo ?: return voltarAoMarcar()
         val ctx = requireContext().applicationContext
         val id = marcacaoId
         aCarregar(true)
 
-        // Revisão #1: verificar + guardar correm no scope da app; rodar o ecrã já não perde a confirmação
+        // Corre no scope da app: rodar o ecrã não perde a confirmação
         val job = Repositorio.escopo.async {
             val r = Repositorio.verificar(id, codigo, token)
             when {
@@ -189,10 +189,7 @@ class VerificarFragment : Fragment(R.layout.fragment_verificar) {
         }
     }
 
-    /**
-     * AnimatorSet: o ✓ aparece com fade + escala. O ecrã fica com o resumo da marcação, "Adicionar ao calendário"
-     * (Intent implícito) e "Ver as minhas marcações" (que pede a permissão de notificações e segue).
-     */
+    /** Ecrã de sucesso: o ✓ animado, o resumo e os botões do calendário e das marcações. */
     private fun animarSucesso() {
         b.sucesso.alpha = 0f
         b.sucesso.isVisible = true

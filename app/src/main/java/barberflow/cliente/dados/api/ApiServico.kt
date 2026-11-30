@@ -20,10 +20,7 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Query
 
-/**
- * Endpoints da API v1. O servidor tem um router único (index.php?r=<rota>),
- * por isso a rota vai sempre no parâmetro "r" e nunca no caminho.
- */
+/** Pedidos à API. A rota vai sempre no parâmetro "r". */
 interface ApiServico {
     @GET("index.php")
     suspend fun barbearia(@Query("r") r: String): Response<BarbeariaDto>

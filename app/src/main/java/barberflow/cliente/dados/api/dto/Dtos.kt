@@ -2,10 +2,7 @@ package barberflow.cliente.dados.api.dto
 
 import com.google.gson.annotations.SerializedName
 
-/*
- * Objetos de transferência da API v1. O JSON usa snake_case; o Kotlin usa camelCase.
- * @SerializedName faz o mapeamento entre os dois (conceito leccionado na UC).
- */
+// Dados da API. @SerializedName liga os nomes do JSON aos do Kotlin.
 
 data class BarbeariaDto(
     @SerializedName("id") val id: Int,

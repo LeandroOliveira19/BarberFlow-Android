@@ -17,7 +17,7 @@ sealed class Resultado<out T> {
 
 private val gson = Gson()
 
-/** Lê o corpo de erro da API ({"erro":{codigo,mensagem}}); se vier HTML ou vazio, devolve uma mensagem genérica. */
+/** Lê a mensagem de erro da API (ou uma mensagem genérica). */
 fun lerErro(status: Int, corpo: String?): Resultado.Erro {
     val generico = Resultado.Erro("Ocorreu um erro no servidor ($status). Tenta de novo.")
     if (corpo.isNullOrBlank()) return generico

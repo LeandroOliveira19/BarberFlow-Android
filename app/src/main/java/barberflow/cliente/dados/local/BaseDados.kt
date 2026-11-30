@@ -13,14 +13,14 @@ abstract class BaseDados : RoomDatabase() {
     abstract fun marcacoes(): MarcacaoDao
 
     companion object {
-        /** v1 → v2: coluna "paraNome" (marcação feita para outra pessoa). Mantém as marcações e tokens já guardados. */
+        /** Versão 2: coluna "paraNome" (marcação para outra pessoa). */
         val MIGRACAO_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE marcacoes ADD COLUMN paraNome TEXT")
             }
         }
 
-        /** v2 → v3: serviço e barbeiro de cada marcação (para remarcar). As marcações antigas ficam com null até sincronizar. */
+        /** Versão 3: serviço e barbeiro de cada marcação (para remarcar). */
         val MIGRACAO_2_3 = object : Migration(2, 3) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE marcacoes ADD COLUMN servicoId INTEGER")

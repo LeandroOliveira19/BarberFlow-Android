@@ -75,7 +75,7 @@ class ServicosAdapter(
 
     class ViewHolder(val b: ItemServicoBinding) : RecyclerView.ViewHolder(b.root)
 
-    /** Só os cards que aparecem pela primeira vez entram com animação (ao voltar a fazer scroll não se repete). */
+    /** Só anima os cards na primeira vez que aparecem. */
     private var ultimaAnimada = -1
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =

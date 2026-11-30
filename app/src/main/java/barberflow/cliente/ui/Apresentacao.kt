@@ -6,10 +6,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.util.Locale
 
-/*
- * Regras de apresentação dos ecrãs (funções puras, testadas em ApresentacaoTest):
- * o tipo de um serviço (para escolher o ícone), as iniciais de um barbeiro sem foto e o bloco de data de uma marcação.
- */
+// Como se mostram as coisas: ícone de cada serviço, iniciais do barbeiro e dia e mês das marcações.
 
 /** Tipo de serviço, deduzido do nome; cada tipo tem o seu ícone na lista de Serviços. */
 enum class TipoServico { CORTE, BARBA, CORTE_E_BARBA, TRATAMENTO, OUTRO }

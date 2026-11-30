@@ -14,10 +14,7 @@ import barberflow.cliente.dados.Resultado
 import barberflow.cliente.databinding.ActivityOnboardingBinding
 import kotlinx.coroutines.launch
 
-/**
- * Ecrã de entrada: o cliente indica o código (slug) da barbearia, que fica guardado em SharedPreferences.
- * Também abre por link/QR: barberflow://b/rlbarber (Intent implícito ACTION_VIEW).
- */
+/** Ecrã de entrada: o cliente escreve o código da barbearia (ou abre um link barberflow://b/rlbarber). */
 class OnboardingActivity : AppCompatActivity() {
     private val binding by lazy { ActivityOnboardingBinding.inflate(layoutInflater) }
 

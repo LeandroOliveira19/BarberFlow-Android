@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Contorno dos campos de texto: dourado ao escrever, cinzento visível nos outros casos, apagado se desligado -->
+<!-- Contorno dos campos: dourado ao escrever, cinzento nos outros casos -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:color="@color/bf_dourado" android:state_focused="true" />
     <item android:color="#1AFFFFFF" android:state_enabled="false" />

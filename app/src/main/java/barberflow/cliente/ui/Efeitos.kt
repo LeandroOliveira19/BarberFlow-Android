@@ -8,27 +8,20 @@ import android.view.animation.LinearInterpolator
 import android.widget.TextView
 import kotlin.math.roundToInt
 
-/*
- * Efeito "palavra a palavra" (o mesmo do site e da gestão): cada palavra passa de transparente a visível,
- * uma a seguir à outra. As regras (onde está cada palavra, quanta transparência tem) são funções puras com teste JVM.
- */
+// Texto que aparece palavra a palavra (o mesmo efeito do site).
 
 /** Posição (início..fim, inclusivo) de cada palavra; uma palavra é tudo o que não é espaço. */
 fun intervalosPalavras(texto: String): List<IntRange> =
     Regex("\\S+").findAll(texto).map { it.range }.toList()
 
-/** Transparência (0–255) da palavra [indice] aos [tempoMs]: começa aos indice×atraso e demora [duracaoMs] a aparecer. */
+/** Transparência (0–255) de uma palavra num dado momento da animação. */
 fun alphaPalavra(indice: Int, tempoMs: Long, atrasoMs: Long, duracaoMs: Long): Int {
     val inicio = indice * atrasoMs
     val progresso = ((tempoMs - inicio).toDouble() / duracaoMs).coerceIn(0.0, 1.0)
     return (progresso * 255).roundToInt()
 }
 
-/**
- * Mostra [texto] no [TextView] palavra a palavra. Com as animações do sistema desligadas
- * (equivalente Android ao "reduzir movimento"), o texto aparece logo inteiro.
- * O TalkBack lê sempre a frase completa (o texto não muda, só a cor de cada palavra).
- */
+/** Mostra o texto palavra a palavra (sem animações no sistema, aparece logo inteiro). */
 fun TextView.animarPalavras(texto: CharSequence, atrasoMs: Long = 80, duracaoMs: Long = 500) {
     val palavras = intervalosPalavras(texto.toString())
     if (palavras.isEmpty() || !ValueAnimator.areAnimatorsEnabled()) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Uma marcação: bloco de data (dia e mês) à esquerda, hora e serviço ao centro, estado em pílula; ações por baixo -->
+<!-- Card de uma marcação -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"

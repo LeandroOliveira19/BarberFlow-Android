@@ -69,8 +69,7 @@ class DadosClienteFragment : Fragment(R.layout.fragment_dados_cliente) {
         )
         aCarregar(true)
 
-        // Revisão #1: o POST corre no scope da app e o resultado é guardado ANTES de tocar na UI.
-        // Rodar o ecrã ou sair da app a meio já não deixa uma marcação "órfã" no servidor.
+        // Corre no scope da app: rodar o ecrã a meio não perde a marcação
         val pedidoJob = Repositorio.escopo.async {
             val r = Repositorio.criarMarcacao(slug, pedido)
             if (r is Resultado.Ok) {

@@ -2,10 +2,7 @@ package barberflow.cliente.ui.marcar
 
 import java.time.LocalDate
 
-/*
- * Regras do Marcar (funções puras, testadas em AgendaTest): os dias do carrossel e os horários
- * separados em manhã e tarde.
- */
+// Dias do carrossel e horários separados em manhã e tarde.
 
 /** Um dia do carrossel: [aberto] = a barbearia funciona nesse dia da semana. */
 data class DiaCarrossel(val data: LocalDate, val aberto: Boolean)

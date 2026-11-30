@@ -1,9 +1,6 @@
 package barberflow.cliente.ui.marcar
 
-/*
- * Validação só de FORMATO, para dar feedback imediato. As regras de negócio
- * (e a validação definitiva) ficam no servidor.
- */
+// Só confirma o formato; as regras a sério ficam no servidor.
 
 /** Telemóvel/telefone português: aceita espaços, +351 e 00351 (igual à regra da API). */
 fun telemovelValido(s: String): Boolean {

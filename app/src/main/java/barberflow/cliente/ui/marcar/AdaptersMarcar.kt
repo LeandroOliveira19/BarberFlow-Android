@@ -18,10 +18,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-/**
- * Carrossel de dias do Marcar: um cartão por dia (os fechados ficam desligados) e, no fim,
- * "Outra data", que abre o DatePickerDialog.
- */
+/** Carrossel de dias (os fechados ficam desligados) e, no fim, "Outra data". */
 class DiasAdapter(
     private val dias: List<DiaCarrossel>,
     private var selecionado: LocalDate?,

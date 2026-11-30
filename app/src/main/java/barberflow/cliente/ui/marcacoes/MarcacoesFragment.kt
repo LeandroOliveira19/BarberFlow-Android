@@ -40,10 +40,7 @@ import barberflow.cliente.ui.rotuloEstado
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
-/**
- * Tab "As minhas marcações": lista do Room (funciona offline), puxar para atualizar pela API,
- * e o cartão de sessão (SharedPreference "sessao_ativa" → ImageView + texto do botão).
- */
+/** As minhas marcações: funciona sem rede; puxar para baixo atualiza. */
 class MarcacoesFragment : Fragment(R.layout.fragment_marcacoes) {
     private var _b: FragmentMarcacoesBinding? = null
     private val b get() = _b!!

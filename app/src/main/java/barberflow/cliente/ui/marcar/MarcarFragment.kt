@@ -40,10 +40,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/**
- * Passo 1 da marcação: Spinner de serviço e de barbeiro, DatePickerDialog para o dia
- * e RecyclerView em grelha com os horários livres (calculados pelo servidor).
- */
+/** Passo 1 da marcação: serviço, barbeiro, dia e hora. */
 class MarcarFragment : Fragment(R.layout.fragment_marcar) {
     private var _b: FragmentMarcarBinding? = null
     private val b get() = _b!!
@@ -113,10 +110,7 @@ class MarcarFragment : Fragment(R.layout.fragment_marcar) {
         if (irParaMarcacoes) (activity as? MainActivity)?.irPara(R.id.marcacoesFragment)
     }
 
-    /**
-     * Se há uma marcação criada mas ainda por confirmar (ex.: a app foi fechada a meio), volta ao ecrã do código.
-     * Devolve true se navegou.
-     */
+    /** Se ficou uma marcação por confirmar, volta ao ecrã do código (true se voltou). */
     private fun retomarPendente(): Boolean {
         val p = Repositorio.prefs
         val id = p.pendenteMarcacaoId
@@ -163,7 +157,7 @@ class MarcarFragment : Fragment(R.layout.fragment_marcar) {
         )
         b.spinnerBarbeiro.adapter = ArrayAdapter(ctx, android.R.layout.simple_spinner_dropdown_item, barbeiros.map { it.nome })
 
-        // Pré-seleção vinda de Serviços ou do detalhe do barbeiro (revisão #4: chega pelo tab, não por argumentos)
+        // Serviço e barbeiro já escolhidos noutro ecrã
         val svPre = remarcando?.servicoId ?: Repositorio.preSelecaoServico ?: arguments?.getInt("servico_id", -1)
         val bbPre = remarcando?.barbeiroId ?: Repositorio.preSelecaoBarbeiro ?: arguments?.getInt("barbeiro_id", -1)
         Repositorio.preSelecaoServico = null
@@ -174,7 +168,7 @@ class MarcarFragment : Fragment(R.layout.fragment_marcar) {
         val aoMudar = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) {
                 if (p === b.spinnerBarbeiro) carregarFoto(b.fotoBarbeiro, barbeiros.getOrNull(pos)?.fotoUrl)
-                // Revisão #6: o Spinner também dispara no primeiro layout — só recarrega se a escolha mudou
+                // O Spinner também dispara ao abrir: só recarrega se a escolha mudou
                 if (dia != null && chaveAtual() != chaveCarregada) carregarSlots()
             }
             override fun onNothingSelected(p: AdapterView<*>?) = Unit
@@ -184,7 +178,7 @@ class MarcarFragment : Fragment(R.layout.fragment_marcar) {
         carregarFoto(b.fotoBarbeiro, barbeiros.getOrNull(b.spinnerBarbeiro.selectedItemPosition)?.fotoUrl)
     }
 
-    /** Carrossel com todos os dias em que se pode marcar (de hoje até max_dias); os fechados ficam desligados. */
+    /** Carrossel com os dias em que se pode marcar. */
     private fun montarCarrossel() {
         val bb = barbearia ?: return
         val adapter = DiasAdapter(
@@ -242,7 +236,7 @@ class MarcarFragment : Fragment(R.layout.fragment_marcar) {
         val x = barbeiros.getOrNull(b.spinnerBarbeiro.selectedItemPosition) ?: return
         val d = dia ?: return
         chaveCarregada = chaveAtual()
-        slotsJob?.cancel()   // revisão #6: só a resposta do último pedido conta
+        slotsJob?.cancel()   // só conta a resposta do último pedido
         b.progresso.isVisible = true
         b.listaSlots.adapter = null
         b.semHorarios.isVisible = false

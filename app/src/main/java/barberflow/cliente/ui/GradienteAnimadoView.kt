@@ -16,11 +16,7 @@ import barberflow.cliente.R
 import kotlin.math.cos
 import kotlin.math.sin
 
-/**
- * Fumo dourado animado (o mesmo efeito do topo do site e do login da gestão):
- * três manchas radiais em dourado, âmbar e castanho que se movem devagar por trás do conteúdo.
- * Com as animações do sistema desligadas fica parado.
- */
+/** Fumo dourado animado (o mesmo do site). Sem animações no sistema, fica parado. */
 class GradienteAnimadoView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null,
 ) : View(context, attrs) {
@@ -31,7 +27,7 @@ class GradienteAnimadoView @JvmOverloads constructor(
         ColorUtils.blendARGB(dourado, Color.rgb(0x7A, 0x3E, 0x10), 0.45f),
         ColorUtils.blendARGB(dourado, Color.BLACK, 0.75f),
     )
-    /** Por mancha: centro (fração da largura/altura), raio (fração do maior lado), amplitude do movimento e velocidade. */
+    /** Posição, tamanho e movimento de cada mancha. */
     private val manchas = arrayOf(
         floatArrayOf(0.15f, 0.10f, 0.75f, 0.20f, 1.0f),
         floatArrayOf(0.90f, 0.95f, 0.70f, 0.25f, 0.8f),

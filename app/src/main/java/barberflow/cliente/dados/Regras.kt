@@ -5,17 +5,11 @@ import barberflow.cliente.dados.local.MarcacaoLocal
 import barberflow.cliente.tarefas.paraEpochMillis
 import com.google.gson.Gson
 
-/**
- * Barbearia a usar: num APK próprio de uma barbearia (BuildConfig.SLUG_FIXO) é sempre essa;
- * na app genérica é a que o cliente escolheu (null = ainda tem de escolher).
- */
+/** Barbearia a usar: a fixa do APK ou a que o cliente escolheu (null se ainda não escolheu). */
 fun slugEfetivo(slugFixo: String, slugGuardado: String?): String? =
     slugFixo.trim().ifEmpty { null } ?: slugGuardado?.trim()?.ifEmpty { null }
 
-/**
- * O cliente pode cancelar/remarcar se a marcação estiver confirmada e começar daqui a pelo menos `horas`.
- * Serve só para mostrar os botões: o servidor volta a validar. Datas no formato da API (hora de Lisboa).
- */
+/** Pode cancelar ou remarcar se faltarem pelo menos `horas` (o servidor volta a confirmar). */
 fun podeAlterar(estado: String, inicio: String, agora: String, horas: Int): Boolean {
     if (estado != "confirmada") return false
     return try {
@@ -36,10 +30,7 @@ fun horarioMudou(local: MarcacaoLocal, remoto: MarcacaoDto): Boolean =
 /** Só uma marcação confirmada mantém o lembrete; cancelada/concluída/expirada já não precisam dele. */
 fun lembreteDeveSerCancelado(estado: String): Boolean = estado != "confirmada"
 
-/**
- * Constrói a marcação confirmada a partir do resumo guardado nas prefs e do token da API.
- * Devolve null se o resumo não existir ou estiver corrompido (ex.: apagado pelo alarme de expiração).
- */
+/** Marcação confirmada a partir do resumo guardado; null se o resumo não existir. */
 fun resumoConfirmado(json: String?, token: String): MarcacaoLocal? {
     if (json.isNullOrBlank()) return null
     return try {

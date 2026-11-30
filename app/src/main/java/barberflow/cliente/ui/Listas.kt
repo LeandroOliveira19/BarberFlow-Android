@@ -30,10 +30,7 @@ fun GridLayoutManager.cabecalhoLarguraToda() {
     }
 }
 
-/**
- * Entrada de um card da lista: aparece e sobe um pouco, com um atraso pequeno por posição
- * (os cards entram um a um). Com as animações do sistema desligadas aparece logo.
- */
+/** Os cards entram um a um, a subir um pouco. */
 fun View.animarEntrada(posicao: Int) {
     animate().cancel()
     if (!ValueAnimator.areAnimatorsEnabled()) {

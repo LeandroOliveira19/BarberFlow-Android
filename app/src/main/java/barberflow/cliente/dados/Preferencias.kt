@@ -3,10 +3,7 @@ package barberflow.cliente.dados
 import android.content.Context
 import androidx.core.content.edit
 
-/**
- * Estado simples da app guardado em SharedPreferences ("barberflow_prefs").
- * Cada propriedade lê com um valor por omissão e escreve com apply().
- */
+/** Dados simples da app guardados em SharedPreferences. */
 class Preferencias(ctx: Context) {
     private val sp = ctx.applicationContext.getSharedPreferences(NOME, Context.MODE_PRIVATE)
 

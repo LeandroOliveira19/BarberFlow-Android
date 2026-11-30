@@ -88,7 +88,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Ecrã de sucesso (animado com AnimatorSet): fumo dourado, ✓, resumo, calendário e "Ver as minhas marcações" -->
+    <!-- Ecrã de sucesso -->
     <FrameLayout
         android:id="@+id/sucesso"
         android:layout_width="match_parent"

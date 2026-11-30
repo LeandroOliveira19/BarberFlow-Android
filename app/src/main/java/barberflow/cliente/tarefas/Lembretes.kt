@@ -7,10 +7,7 @@ import android.content.Intent
 import android.os.Build
 import barberflow.cliente.dados.local.MarcacaoLocal
 
-/**
- * AlarmManager: lembrete exato antes da marcação e alarme único para a expiração do código.
- * Se o sistema não permitir alarmes exatos, usa setWindow (janela de 10 min).
- */
+/** Alarmes: o lembrete antes da marcação e o fim do prazo do código. */
 object Lembretes {
     private const val PEDIDO_EXPIRACAO = -1
     const val EXTRA_ID = "id"
