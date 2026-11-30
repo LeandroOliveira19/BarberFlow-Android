@@ -27,11 +27,11 @@ import barberflow.cliente.tarefas.agoraApi
 import com.google.android.material.snackbar.Snackbar
 import barberflow.cliente.databinding.FragmentMarcacoesBinding
 import barberflow.cliente.databinding.ItemMarcacaoBinding
-import barberflow.cliente.tarefas.Agendador
 import barberflow.cliente.tarefas.Eventos
 import barberflow.cliente.tarefas.dataCurta
 import barberflow.cliente.tarefas.horaCurta
 import barberflow.cliente.ui.MainActivity
+import barberflow.cliente.ui.confirmarTerminarSessao
 import barberflow.cliente.ui.abrir
 import barberflow.cliente.ui.corEstado
 import barberflow.cliente.ui.diaEMes
@@ -148,24 +148,7 @@ class MarcacoesFragment : Fragment(R.layout.fragment_marcacoes) {
             (activity as? MainActivity)?.irPara(R.id.marcarFragment)
             return
         }
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.sessao_confirmar_titulo)
-            .setMessage(R.string.sessao_confirmar_texto)
-            .setPositiveButton(R.string.sessao_terminar) { _, _ -> terminarSessao() }
-            .setNegativeButton(R.string.cancelar, null)
-            .show()
-    }
-
-    private fun terminarSessao() {
-        val ctx = requireContext().applicationContext
-        // No scope da app: mudar de tab a meio não deixa a sessão meio terminada
-        Repositorio.escopo.launch {
-            Agendador.aoTerminarSessao(ctx)
-            Repositorio.dao.apagarTodas()
-            prefs.limparCliente()
-            prefs.limparPendente()
-            Eventos.emitir(ctx, Eventos.SESSAO)   // o Início e este ecrã atualizam-se pelo receiver
-        }
+        confirmarTerminarSessao(requireContext())
     }
 
     override fun onDestroyView() {

@@ -8,7 +8,7 @@ Fala com a API JSON do backend PHP: `api/v1` no repositório web **[LeandroOlive
 ## Para o professor
 
 - **Correr:** abrir o projeto no Android Studio, variante **`uaDebug`** (usa o servidor da UA, não precisa de XAMPP) → ▶ Run. A barbearia já vem fixa (RL Barber).
-- **"Login" do cliente:** a app não usa senha. O cliente identifica-se ao fazer a 1.ª marcação (nome, telemóvel, email) e confirma com um **código de 6 dígitos**. No servidor da UA o email não sai, por isso o código aparece no ecrã. A sessão fica guardada (SharedPreferences + Room) e o botão **Terminar sessão** no separador Marcações faz o logout.
+- **"Login" do cliente:** a app não usa senha. O cliente identifica-se ao fazer a 1.ª marcação (nome, telemóvel, email) e confirma com um **código de 6 dígitos**. O código chega por email; se o email falhar, o servidor da UA mostra-o no ecrã. A sessão fica guardada (SharedPreferences + Room) e o **Terminar sessão** (no separador Marcações e no menu da barra de cima) faz o logout.
 - **Utilizador de teste:** qualquer nome/telemóvel/email válidos servem (ex.: `Professor Teste`, `912345678`, `professor@example.com`); a partir daí a app lembra-se dele. As contas com senha (gestor/barbeiro) são da área web, ver o README do repositório web.
 - **Testes unitários:** `./gradlew testLocalDebugUnitTest` (55 testes).
 
