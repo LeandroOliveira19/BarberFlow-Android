@@ -74,7 +74,7 @@ class OnboardingActivity : AppCompatActivity() {
                 }
                 is Resultado.Erro -> {
                     aCarregar(false)
-                    binding.campoSlug.error = r.mensagem
+                    binding.campoSlug.error = textoErro(r)
                 }
             }
         }

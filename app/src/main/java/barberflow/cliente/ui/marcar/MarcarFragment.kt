@@ -138,7 +138,7 @@ class MarcarFragment : Fragment(R.layout.fragment_marcar) {
             mostrarModo()
             b.progresso.isVisible = false
             val erro = listOf(b1, s1, e1).filterIsInstance<Resultado.Erro>().firstOrNull()
-            if (erro != null) { mostrarErro(erro.mensagem) { carregar() }; return@launch }
+            if (erro != null) { mostrarErro(erro) { carregar() }; return@launch }
             barbearia = (b1 as Resultado.Ok).dados
             servicos = (s1 as Resultado.Ok).dados
             barbeiros = (e1 as Resultado.Ok).dados
@@ -255,7 +255,7 @@ class MarcarFragment : Fragment(R.layout.fragment_marcar) {
                     b.listaSlots.adapter = slots
                     atualizarContinuar()
                 }
-                is Resultado.Erro -> mostrarErro(r.mensagem) { carregarSlots() }
+                is Resultado.Erro -> mostrarErro(r) { carregarSlots() }
             }
         }
     }
@@ -296,7 +296,7 @@ class MarcarFragment : Fragment(R.layout.fragment_marcar) {
                     sairDeRemarcar(irParaMarcacoes = true)
                 }
                 is Resultado.Erro -> {
-                    mostrarErro(r.mensagem)
+                    mostrarErro(r)
                     when (r.codigo) {
                         // Já não dá para alterar: sincroniza e volta à lista
                         "fora_do_prazo", "estado_invalido" -> { Repositorio.sincronizar(); sairDeRemarcar(irParaMarcacoes = true) }

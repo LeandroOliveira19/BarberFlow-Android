@@ -179,4 +179,28 @@
     <string name="inicio_proxima_amanha">Amanhã às %1$s</string>
     <string name="inicio_proxima_dia">%1$s às %2$s</string>
     <string name="inicio_proxima_ver">Ver marcação</string>
+    <!-- Mensagens de erro (da app e do servidor, pelo código) -->
+    <string name="erro_sem_internet">Sem ligação à internet.</string>
+    <string name="erro_sem_barbearia">Escolhe uma barbearia.</string>
+    <string name="erro_sem_ligacao">Não foi possível contactar o servidor.</string>
+    <string name="erro_resposta_invalida">Resposta inesperada do servidor. Tenta de novo.</string>
+    <string name="erro_generico">Ocorreu um erro. Tenta de novo.</string>
+    <string name="erro_api_barbearia_nao_encontrada">Barbearia não encontrada.</string>
+    <string name="erro_api_marcacao_nao_encontrada">Marcação não encontrada.</string>
+    <string name="erro_api_barbeiro_nao_encontrado">Barbeiro não encontrado.</string>
+    <string name="erro_api_servico_nao_encontrado">Serviço não encontrado.</string>
+    <string name="erro_api_token_invalido">Não foi possível validar este pedido. Faz uma nova marcação.</string>
+    <string name="erro_api_estado_invalido">Esta marcação já não pode ser alterada.</string>
+    <string name="erro_api_ja_confirmada">Esta marcação já está confirmada.</string>
+    <string name="erro_api_limite_marcacoes">Já tens várias marcações ativas. Aguarda ou contacta a barbearia.</string>
+    <string name="erro_api_slot_ocupado">Esse horário já não está disponível. Escolhe outro, por favor.</string>
+    <string name="erro_api_expirada">O prazo para confirmar terminou. Faz uma nova marcação.</string>
+    <string name="erro_api_codigo_errado">Código incorreto.</string>
+    <string name="erro_api_codigo_invalido">O código tem 6 dígitos.</string>
+    <string name="erro_api_dados_invalidos">Confirma o serviço, o barbeiro e o horário.</string>
+    <string name="erro_api_data_invalida">Escolhe uma data válida.</string>
+    <string name="erro_api_sem_email">Não temos um email válido para esta marcação.</string>
+    <string name="erro_api_limite_reenvios">Já pediste o número máximo de reenvios. Contacta a barbearia.</string>
+    <string name="erro_api_fora_do_prazo">Já não é possível alterar online. Contacta a barbearia.</string>
+    <string name="erro_api_parametros_invalidos">Pedido incompleto ou inválido.</string>
 </resources>

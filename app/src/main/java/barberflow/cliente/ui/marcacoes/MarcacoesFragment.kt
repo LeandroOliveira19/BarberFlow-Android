@@ -101,7 +101,7 @@ class MarcacoesFragment : Fragment(R.layout.fragment_marcacoes) {
             when (r) {
                 is Resultado.Ok -> Snackbar.make(b.root, R.string.alterar_cancelada, Snackbar.LENGTH_LONG).show()
                 is Resultado.Erro -> {
-                    mostrarErro(r.mensagem)
+                    mostrarErro(r)
                     if (r.codigo == "fora_do_prazo" || r.codigo == "estado_invalido") sincronizar()
                 }
             }
@@ -125,7 +125,7 @@ class MarcacoesFragment : Fragment(R.layout.fragment_marcacoes) {
             val r = Repositorio.sincronizar()
             if (_b == null) return@launch
             b.refresh.isRefreshing = false
-            if (r is Resultado.Erro) mostrarErro(r.mensagem)
+            if (r is Resultado.Erro) mostrarErro(r)
             recarregar()
         }
     }

@@ -57,7 +57,7 @@ class ServicosFragment : Fragment(R.layout.fragment_lista) {
                     b.lista.adapter = ConcatAdapter(CabecalhoAdapter(R.string.servicos_subtitulo), servicos)
                     b.lista.aparecer()
                 }
-                is Resultado.Erro -> mostrarErro(r.mensagem) { carregar() }
+                is Resultado.Erro -> mostrarErro(r) { carregar() }
             }
         }
     }

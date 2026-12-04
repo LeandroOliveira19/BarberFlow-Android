@@ -87,7 +87,7 @@ class InicioFragment : Fragment(R.layout.fragment_inicio) {
         viewLifecycleOwner.lifecycleScope.launch {
             when (val r = Repositorio.barbeariaAtual()) {
                 is Resultado.Ok -> mostrarBarbearia(r.dados)
-                is Resultado.Erro -> mostrarErro(r.mensagem) { carregar() }
+                is Resultado.Erro -> mostrarErro(r) { carregar() }
             }
             val slug = prefs.slug ?: return@launch
             val rv = Repositorio.reviews(slug)

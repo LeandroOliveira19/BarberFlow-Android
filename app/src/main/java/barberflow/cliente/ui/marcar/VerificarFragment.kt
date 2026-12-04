@@ -31,6 +31,7 @@ import barberflow.cliente.tarefas.paraEpochMillis
 import barberflow.cliente.ui.MainActivity
 import barberflow.cliente.ui.abrir
 import barberflow.cliente.ui.mostrarErro
+import barberflow.cliente.ui.textoErro
 import barberflow.cliente.ui.quandoVisivel
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.async
@@ -71,13 +72,16 @@ class VerificarFragment : Fragment(R.layout.fragment_verificar) {
         }
     }
 
-    /** Se a marcação já ficou confirmada, vai para as Marcações. */
+    /** Se a marcação já ficou confirmada (ex.: o ecrã rodou no sucesso), volta a mostrar o sucesso. */
     private fun semPendente(id: Int) {
         b.conteudo.isVisible = false
         viewLifecycleOwner.lifecycleScope.launch {
             val confirmada = id != -1 && Repositorio.dao.obter(id)?.estado == "confirmada"
-            if (confirmada) irParaMarcacoes()
-            else {
+            if (_b == null) return@launch
+            if (confirmada) {
+                marcacaoId = id
+                mostrarSucesso(animar = false)
+            } else {
                 mostrarErro(getString(R.string.verificar_sem_pendente))
                 voltarAoMarcar()
             }
@@ -158,12 +162,12 @@ class VerificarFragment : Fragment(R.layout.fragment_verificar) {
             if (_b == null) return@launch
             aCarregar(false)
             when (r) {
-                is Resultado.Ok -> { contador?.cancel(); animarSucesso() }
+                is Resultado.Ok -> { contador?.cancel(); mostrarSucesso(animar = true) }
                 is Resultado.Erro -> when (r.codigo) {
                     "codigo_errado" -> b.campoCodigo.error =
-                        getString(R.string.verificar_restam, r.mensagem, r.tentativasRestantes ?: 0)
-                    in TERMINAIS -> { mostrarErro(r.mensagem); voltarAoMarcar() }
-                    else -> b.campoCodigo.error = r.mensagem
+                        getString(R.string.verificar_restam, requireContext().textoErro(r), r.tentativasRestantes ?: 0)
+                    in TERMINAIS -> { mostrarErro(r); voltarAoMarcar() }
+                    else -> b.campoCodigo.error = requireContext().textoErro(r)
                 }
             }
         }
@@ -184,25 +188,27 @@ class VerificarFragment : Fragment(R.layout.fragment_verificar) {
                     mostrarCodigoDev(r.dados.codigoDev)
                     mostrarErro(getString(if (r.dados.emailEnviado) R.string.verificar_reenviado else R.string.verificar_email_falhou))
                 }
-                is Resultado.Erro -> mostrarErro(r.mensagem)
+                is Resultado.Erro -> mostrarErro(r)
             }
         }
     }
 
-    /** Ecrã de sucesso: o ✓ animado, o resumo e os botões do calendário e das marcações. */
-    private fun animarSucesso() {
-        b.sucesso.alpha = 0f
+    /** Ecrã de sucesso: o ✓ (animado só na primeira vez), o resumo e os botões do calendário e das marcações. */
+    private fun mostrarSucesso(animar: Boolean) {
         b.sucesso.isVisible = true
-        b.iconeSucesso.scaleX = 0.3f
-        b.iconeSucesso.scaleY = 0.3f
-        AnimatorSet().apply {
-            playTogether(
-                ObjectAnimator.ofFloat(b.sucesso, View.ALPHA, 0f, 1f),
-                ObjectAnimator.ofFloat(b.iconeSucesso, View.SCALE_X, 0.3f, 1f),
-                ObjectAnimator.ofFloat(b.iconeSucesso, View.SCALE_Y, 0.3f, 1f),
-            )
-            duration = 450
-            start()
+        if (animar) {
+            b.sucesso.alpha = 0f
+            b.iconeSucesso.scaleX = 0.3f
+            b.iconeSucesso.scaleY = 0.3f
+            AnimatorSet().apply {
+                playTogether(
+                    ObjectAnimator.ofFloat(b.sucesso, View.ALPHA, 0f, 1f),
+                    ObjectAnimator.ofFloat(b.iconeSucesso, View.SCALE_X, 0.3f, 1f),
+                    ObjectAnimator.ofFloat(b.iconeSucesso, View.SCALE_Y, 0.3f, 1f),
+                )
+                duration = 450
+                start()
+            }
         }
         b.botaoVerMarcacoes.setOnClickListener { pedirPermissaoOuSeguir() }
         b.botaoCalendario.isVisible = false

@@ -29,6 +29,9 @@ fun Fragment.mostrarErro(mensagem: String, tentar: (() -> Unit)? = null) {
     val v = view ?: return
     val s = Snackbar.make(v, mensagem, if (tentar != null) Snackbar.LENGTH_INDEFINITE else Snackbar.LENGTH_LONG)
     if (tentar != null) s.setAction(R.string.tentar_de_novo) { if (view != null) tentar() }
+    s.setActionTextColor(v.context.getColor(R.color.bf_dourado))
+    // Por cima da barra de baixo (e não em cima dela): os separadores continuam a funcionar
+    activity?.findViewById<View>(R.id.navInferior)?.let { s.anchorView = it }
     viewLifecycleOwner.lifecycle.addObserver(LifecycleEventObserver { _, e ->
         if (e == Lifecycle.Event.ON_DESTROY) s.dismiss()
     })

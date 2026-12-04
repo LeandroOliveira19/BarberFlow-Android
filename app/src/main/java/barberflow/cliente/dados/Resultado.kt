@@ -37,8 +37,8 @@ suspend fun <T> chamar(bloco: suspend () -> Response<T>): Resultado<T> = try {
     if (resp.isSuccessful && corpo != null) Resultado.Ok(corpo)
     else lerErro(resp.code(), resp.errorBody()?.string())
 } catch (_: IOException) {
-    Resultado.Erro("Não foi possível contactar o servidor.")
+    Resultado.Erro("Não foi possível contactar o servidor.", "sem_ligacao")
 } catch (_: Exception) {
     // ex.: o servidor respondeu 200 com HTML (Gson não consegue ler)
-    Resultado.Erro("Resposta inesperada do servidor. Tenta de novo.")
+    Resultado.Erro("Resposta inesperada do servidor. Tenta de novo.", "resposta_invalida")
 }

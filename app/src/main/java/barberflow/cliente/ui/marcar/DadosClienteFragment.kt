@@ -104,7 +104,7 @@ class DadosClienteFragment : Fragment(R.layout.fragment_dados_cliente) {
                         Toast.makeText(requireContext(), R.string.slot_ocupado_recarregado, Toast.LENGTH_LONG).show()
                         findNavController().popBackStack()
                     } else {
-                        mostrarErro(r.mensagem)
+                        mostrarErro(r)
                     }
                 }
             }

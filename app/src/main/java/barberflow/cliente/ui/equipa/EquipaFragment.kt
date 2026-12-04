@@ -58,7 +58,7 @@ class EquipaFragment : Fragment(R.layout.fragment_lista) {
                     b.lista.adapter = ConcatAdapter(CabecalhoAdapter(R.string.equipa_subtitulo), equipa)
                     b.lista.aparecer()
                 }
-                is Resultado.Erro -> mostrarErro(r.mensagem) { carregar() }
+                is Resultado.Erro -> mostrarErro(r) { carregar() }
             }
         }
     }

@@ -165,4 +165,28 @@
     <string name="inicio_proxima_amanha">Tomorrow at %1$s</string>
     <string name="inicio_proxima_dia">%1$s at %2$s</string>
     <string name="inicio_proxima_ver">View appointment</string>
+    <!-- Mensagens de erro (da app e do servidor, pelo código) -->
+    <string name="erro_sem_internet">No internet connection.</string>
+    <string name="erro_sem_barbearia">Choose a barbershop.</string>
+    <string name="erro_sem_ligacao">Could not reach the server.</string>
+    <string name="erro_resposta_invalida">Unexpected server response. Please try again.</string>
+    <string name="erro_generico">Something went wrong. Please try again.</string>
+    <string name="erro_api_barbearia_nao_encontrada">Barbershop not found.</string>
+    <string name="erro_api_marcacao_nao_encontrada">Appointment not found.</string>
+    <string name="erro_api_barbeiro_nao_encontrado">Barber not found.</string>
+    <string name="erro_api_servico_nao_encontrado">Service not found.</string>
+    <string name="erro_api_token_invalido">This request could not be validated. Please make a new appointment.</string>
+    <string name="erro_api_estado_invalido">This appointment can no longer be changed.</string>
+    <string name="erro_api_ja_confirmada">This appointment is already confirmed.</string>
+    <string name="erro_api_limite_marcacoes">You already have several active appointments. Please wait or contact the barbershop.</string>
+    <string name="erro_api_slot_ocupado">That time is no longer available. Please choose another.</string>
+    <string name="erro_api_expirada">The time to confirm has run out. Please make a new appointment.</string>
+    <string name="erro_api_codigo_errado">Wrong code.</string>
+    <string name="erro_api_codigo_invalido">The code has 6 digits.</string>
+    <string name="erro_api_dados_invalidos">Please check the service, the barber and the time.</string>
+    <string name="erro_api_data_invalida">Please choose a valid date.</string>
+    <string name="erro_api_sem_email">We do not have a valid email for this appointment.</string>
+    <string name="erro_api_limite_reenvios">You have reached the maximum number of resends. Please contact the barbershop.</string>
+    <string name="erro_api_fora_do_prazo">It can no longer be changed online. Please contact the barbershop.</string>
+    <string name="erro_api_parametros_invalidos">Incomplete or invalid request.</string>
 </resources>
